@@ -18,10 +18,12 @@ const EXPECTED_TOOLS = [
   "indec_get_pobreza",
   "indec_get_salarios",
   "indec_calcular_variacion",
+  "indec_get_salario_real",
+  "indec_get_comercio_exterior",
 ];
 
 describe("Servidor MCP", () => {
-  it("expone las 13 tools esperadas y todas son de solo lectura", async () => {
+  it("expone las 15 tools esperadas y todas son de solo lectura", async () => {
     const server = createTestServer();
     const [clientTransport, serverTransport] =
       InMemoryTransport.createLinkedPair();

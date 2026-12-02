@@ -10,7 +10,11 @@
     "estadisticas",
     "datos-abiertos",
     "inflacion",
-    "ipc"
+    "ipc",
+    "comercio-exterior",
+    "exportaciones",
+    "importaciones",
+    "salario-real"
   ],
   "license": "MIT",
   "type": "module",

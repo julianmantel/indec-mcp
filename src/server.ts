@@ -47,6 +47,14 @@ import {
   handleIndecCalcularVariacion,
   calcularVariacionInputSchema,
 } from "./tools/curated/calcular-variacion.js";
+import {
+  handleIndecGetSalarioReal,
+  getSalarioRealInputSchema,
+} from "./tools/curated/salario-real.js";
+import {
+  handleIndecGetComercioExterior,
+  getComercioExteriorInputSchema,
+} from "./tools/curated/comercio-exterior.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -312,6 +320,40 @@ export function createMcpServer(options: ServerOptions): McpServer {
     },
     async (args) => {
       return handleIndecCalcularVariacion(args, toolContext);
+    }
+  );
+
+  // 14. indec_get_salario_real (Tool Curada)
+  server.registerTool(
+    "indec_get_salario_real",
+    {
+      title: "Calcular salario real (Índice de Salarios deflactado por IPC)",
+      description:
+        "Calcula el salario real de Argentina deflactando el Índice de Salarios (dataset 'indice_salarios') con el IPC (dataset 'ipc_nacional'). Devuelve la serie mensual del salario real con base 100 en el período base, la variación real mensual, la acumulada, la anualizada y el promedio mensual geométrico, además de la variación nominal y la inflación acumulada. Es una aproximación basada en el Índice de Salarios por puesto de trabajo: no mide el ingreso de hogares ni de personas. El Índice de Salarios se publica con aproximadamente un mes de rezago respecto del IPC, por lo que el último período con ambas series suele ser el mes anterior al último IPC. Flujo recomendado: indec_list_datasets → indec_describe_dataset → esta tool.\n\nEjemplos:\n- Últimos 13 meses del nivel general con IPC nacional: {}\n- Sector privado registrado de enero a septiembre de 2026, base enero de 2024: { desde: '202401', hasta: '202609', sector: 'Sector privado registrado', periodo_base: '202401' }\n- Salario real con IPC de Gran Buenos Aires: { region_ipc: 'GBA' }",
+      inputSchema: getSalarioRealInputSchema.shape,
+      annotations: {
+        readOnlyHint: true,
+      },
+    },
+    async (args) => {
+      return handleIndecGetSalarioReal(args, toolContext);
+    }
+  );
+
+  // 15. indec_get_comercio_exterior (Tool Curada)
+  server.registerTool(
+    "indec_get_comercio_exterior",
+    {
+      title: "Consultar comercio exterior de bienes (balanza y rankings)",
+      description:
+        "Consulta las exportaciones FOB y las importaciones CIF de bienes de Argentina (datasets comercio_exterior_exportacion_bienes, comercio_exterior_importacion_bienes y comercio_exterior_nomenclaturas) con cinco vistas: 'balanza' (serie mensual de exportaciones, importaciones y saldo comercial), 'top_rubros_exportacion' (principales rubros exportados), 'top_uso_importacion' (principales usos económicos importados), 'top_paises_exportacion' (principales destinos) y 'top_paises_importacion' (principales orígenes). Los valores están en dólares corrientes (no deflactados). Por defecto devuelve los últimos 12 meses; el rango máximo es de 60 meses. Los rankings se ordenan de mayor a menor y admiten 'top' entre 1 y 50. Los filtros 'rubro' y 'pais' aceptan código o nombre (se resuelven contra la nomenclatura oficial); 'rubro' solo aplica a las vistas de exportación. Las exportaciones se valoran FOB y las importaciones CIF, por lo que no son estrictamente comparables en valuación. Las celdas suprimidas por secreto estadístico se informan y marcan el resultado como parcial: los totales FOB son una cota inferior. Flujo recomendado: indec_list_datasets → indec_describe_dataset → esta tool.\n\nEjemplos:\n- Balanza comercial de los últimos 12 meses: {}\n- Balanza con Brasil en 2025: { vista: 'balanza', pais: 'Brasil', desde: '202501', hasta: '202512' }\n- Top 5 rubros exportados en 2025: { vista: 'top_rubros_exportacion', top: 5, desde: '202501', hasta: '202512' }\n- Top 10 orígenes de importaciones del último año disponible: { vista: 'top_paises_importacion' }",
+      inputSchema: getComercioExteriorInputSchema.shape,
+      annotations: {
+        readOnlyHint: true,
+      },
+    },
+    async (args) => {
+      return handleIndecGetComercioExterior(args, toolContext);
     }
   );
 
