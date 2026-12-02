@@ -27,7 +27,6 @@ Qué datasets tiene la API del INDEC sobre comercio exterior?
 - [Qué podés pedirle a tu asistente](#qué-podés-pedirle-a-tu-asistente)
 - [Instalación en otros programas](#instalación-en-otros-programas)
 - [Problemas frecuentes](#problemas-frecuentes)
-- [Glosario](#glosario)
 - [Referencia técnica](#referencia-técnica)
 - [Fuente de los datos](#fuente-de-los-datos)
 
@@ -127,21 +126,23 @@ Si algo no funciona, mirá [Problemas frecuentes](#problemas-frecuentes).
 
 No necesitás aprender comandos ni nombres técnicos. Preguntale como le preguntarías a una persona, y el asistente elige solo qué herramienta usar. Estas son las áreas disponibles:
 
-| Si querés saber sobre...       | Ejemplo de pregunta                                                                       |
-| ------------------------------ | ----------------------------------------------------------------------------------------- |
-| **Inflación** (IPC)            | _"Cuál fue la inflación del último mes y la interanual?"_                                 |
-| **Actividad económica** (EMAE) | _"Cómo viene la actividad económica comparada con el año pasado?"_                        |
-| **Canastas básicas**           | _"Cuánto cuesta la canasta básica total para una familia de 4?"_                          |
-| **Canasta de crianza**         | _"Cuánto cuesta criar a un niño de 1 a 3 años?"_                                          |
-| **Empleo y desocupación**      | _"Cómo evolucionó el desempleo en Gran Buenos Aires desde 2022?"_                         |
-| **Pobreza e indigencia**       | _"Cuál es el último dato de pobreza en personas y en hogares?"_                           |
-| **Salarios**                   | _"Cómo evolucionó el índice de salarios por sector?"_                                     |
-| **Actualizar montos**          | _"Tengo $500.000 de marzo de 2025: cuánto equivalen en septiembre de 2025 según el IPC?"_ |
-| **Otros temas**                | _"Qué datos tiene el INDEC sobre comercio exterior?"_                                     |
+| Si querés saber sobre...       | Ejemplo de pregunta                                                                                       |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| **Inflación** (IPC)            | _"Cuál fue la inflación del último mes y la interanual?"_                                                 |
+| **Actividad económica** (EMAE) | _"Cómo viene la actividad económica comparada con el año pasado?"_                                        |
+| **Canastas básicas**           | _"Cuánto cuesta la canasta básica total para una familia de 4?"_                                          |
+| **Canasta de crianza**         | _"Cuánto cuesta criar a un niño de 1 a 3 años?"_                                                          |
+| **Empleo y desocupación**      | _"Cómo evolucionó el desempleo en Gran Buenos Aires desde 2022?"_                                         |
+| **Pobreza e indigencia**       | _"Cuál es el último dato de pobreza en personas y en hogares?"_                                           |
+| **Salarios**                   | _"Cómo evolucionó el índice de salarios por sector?"_                                                     |
+| **Salario real**               | _"Cuánto perdieron los salarios frente a la inflación desde 2024?"_                                       |
+| **Comercio exterior**          | _"Cuál fue la balanza comercial del último año y cuáles fueron los principales destinos de exportación?"_ |
+| **Actualizar montos**          | _"Tengo $500.000 de marzo de 2025: cuánto equivalen en septiembre de 2025 según el IPC?"_                 |
+| **Otros temas**                | _"Qué otros datasets publica el INDEC?"_                                                                  |
 
 Consejos para mejores respuestas:
 
-- **Indicá el período** que te interesa ("desde 2022", "en 2024"). Si no lo hacés, te trae solo el **último dato publicado**.
+- **Indicá el período** que te interesa ("desde 2022", "en 2024"). Si no lo hacés, la mayoría trae solo el **último dato publicado** (comercio exterior trae los últimos 12 meses).
 - Pedile que **te aclare de qué período es cada dato** y si es provisorio.
 - Si necesitás **citar la fuente**, pedile el nombre exacto del dataset y los filtros usados.
 
@@ -411,23 +412,37 @@ El flujo recomendado para consultas libres es: **listar → describir → consul
 
 #### Indicadores temáticos (requieren token)
 
-Si no indicás fechas, devuelven **solo el último período publicado**.
+Si no indicás fechas, la mayoría devuelve **solo el último período publicado**; `indec_get_comercio_exterior` devuelve los últimos 12 meses.
 
-| Herramienta                 | Descripción                                                          |
-| --------------------------- | -------------------------------------------------------------------- |
-| `indec_get_ipc`             | IPC e inflación: nivel general o divisiones, por región y variación. |
-| `indec_get_emae`            | EMAE a nivel general o desagregado por sectores de actividad.        |
-| `indec_get_canastas`        | Canastas Básicas Alimentaria (CBA) y Total (CBT).                    |
-| `indec_get_canasta_crianza` | Canasta de crianza por tramos de edad.                               |
-| `indec_get_mercado_trabajo` | Tasas de actividad, empleo, desocupación y subocupación (EPH).       |
-| `indec_get_pobreza`         | Incidencia de pobreza e indigencia en personas y hogares (EPH).      |
-| `indec_get_salarios`        | Índice de Salarios por sector y tipo de indicador.                   |
+| Herramienta                   | Descripción                                                                                                                   |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `indec_get_ipc`               | IPC e inflación: nivel general o divisiones, por región y variación.                                                          |
+| `indec_get_emae`              | EMAE a nivel general o desagregado por sectores de actividad.                                                                 |
+| `indec_get_canastas`          | Canastas Básicas Alimentaria (CBA) y Total (CBT).                                                                             |
+| `indec_get_canasta_crianza`   | Canasta de crianza por tramos de edad.                                                                                        |
+| `indec_get_mercado_trabajo`   | Tasas de actividad, empleo, desocupación y subocupación (EPH).                                                                |
+| `indec_get_pobreza`           | Incidencia de pobreza e indigencia en personas y hogares (EPH).                                                               |
+| `indec_get_salarios`          | Índice de Salarios por sector y tipo de indicador.                                                                            |
+| `indec_get_comercio_exterior` | Balanza comercial y rankings de exportaciones FOB e importaciones CIF por rubro, uso económico y país (12 meses por defecto). |
 
 #### Cálculo de variaciones (requieren token)
 
 | Herramienta                | Descripción                                                                                                                                |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | `indec_calcular_variacion` | Variación acumulada, anualizada y promedio mensual entre dos períodos de un índice; actualiza montos y contrasta con la variación oficial. |
+| `indec_get_salario_real`   | Salario real: Índice de Salarios deflactado por IPC, con variaciones reales mensuales, acumuladas y anualizadas.                           |
+
+Ejemplos de `indec_get_salario_real`:
+
+- Últimos 13 meses del nivel general con IPC nacional: `{}`.
+- Sector privado registrado entre enero y septiembre de 2026, base enero de 2024: `{ "desde": "202401", "hasta": "202609", "sector": "Sector privado registrado", "periodo_base": "202401" }`.
+
+Ejemplos de `indec_get_comercio_exterior`:
+
+- Balanza comercial de los últimos 12 meses: `{}`.
+- Principales destinos de exportación en 2025: `{ "vista": "top_paises_exportacion", "desde": "202501", "hasta": "202512", "top": 5 }`.
+- Exportaciones de MOA hacia Brasil en el último año: `{ "vista": "top_rubros_exportacion", "desde": "202511", "hasta": "202610", "rubro": "MOA", "pais": "Brasil" }`.
+- Balanza comercial de 2024 completa: `{ "desde": "202401", "hasta": "202412" }`.
 
 ### Casos de uso
 
@@ -489,7 +504,7 @@ Notas:
 ```text
 src/
 ├── index.ts                  # composition root (stdio)
-├── server.ts                 # registro de las 13 herramientas MCP
+├── server.ts                 # registro de las 15 herramientas MCP
 ├── container.ts              # construcción de cliente, registry y servicio
 ├── config.ts                 # variables de entorno validadas con zod
 ├── client/
@@ -504,9 +519,11 @@ src/
 │   └── registry.generated.ts # archivo generado desde el snapshot OpenAPI
 ├── services/
 │   ├── dataset-query.ts      # validación y ejecución de consultas
+│   ├── foreign-trade.ts      # balanza comercial y rankings de comercio exterior
+│   ├── index-math.ts         # matemática de variaciones (sin I/O)
 │   ├── latest-period.ts      # resolución del último período publicado
 │   ├── period-filters.ts     # filtros de período de las herramientas curadas
-│   ├── index-math.ts         # matemática de variaciones (sin I/O)
+│   ├── real-wage.ts          # salario real: índice de salarios deflactado por IPC
 │   └── series-variation.ts   # cálculo de variaciones sobre una serie del registry
 └── tools/
     ├── context.ts            # contexto inyectado en las herramientas

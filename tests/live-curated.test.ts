@@ -35,6 +35,10 @@ import {
   handleIndecCalcularVariacion,
   calcularVariacionInputSchema,
 } from "../src/tools/curated/calcular-variacion.js";
+import {
+  handleIndecGetSalarioReal,
+  getSalarioRealInputSchema,
+} from "../src/tools/curated/salario-real.js";
 import { SUPPORTED_DATASETS } from "../src/services/series-variation.js";
 
 // El token nunca se imprime. Las pruebas solo se activan explícitamente con
@@ -224,5 +228,23 @@ live("Contrato en vivo de las tools curadas", () => {
     }
 
     expect(failures).toEqual([]);
+  }, 180_000);
+
+  it("indec_get_salario_real devuelve tabla y fuente", async () => {
+    const ctx: ToolContext = createContainer({ config: loadConfig() });
+
+    const result = await handleIndecGetSalarioReal(
+      getSalarioRealInputSchema.parse({ desde: "202501", hasta: "202609" }),
+      ctx
+    );
+
+    const text = result.content[0]?.text ?? "";
+    expect(result.isError).toBeUndefined();
+    expect(text).toContain(
+      "| Período | Salario nominal (índice) | IPC (índice) |"
+    );
+    expect(text).toContain(
+      "Fuente: INDEC - Catálogo API-INDEC, datasets indice_salarios e ipc_nacional"
+    );
   }, 180_000);
 });
